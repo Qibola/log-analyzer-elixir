@@ -44,10 +44,42 @@ LogAnalyzer.Summary.top_errors(summary, 3)
 
 Blank lines are skipped; lines that fail to parse are counted in `invalid`.
 
+## Command line
+
+Build the escript and run it on a file:
+
+```
+mix escript.build
+./log_analyzer --top 3 app.log
+```
+
+```
+lines: 890 (2 invalid)
+from: 2026-12-02 10:15:30Z
+to:   2026-12-02 18:02:11Z
+levels:
+  debug: 12
+  info: 840
+  warn: 31
+  error: 7
+top errors:
+  4  Disk full
+  2  Payment timed out
+  1  Cache unreachable
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `-n`, `--top N` | number of top error messages to show (default 5) |
+| `-h`, `--help` | show usage |
+
+Bad arguments or an unreadable file print an error to stderr and exit with
+status 1.
+
 ## Roadmap
 
 - [x] Scaffold + log line parser with tests
 - [x] Stream-based aggregation
-- [ ] CLI flags
+- [x] CLI flags
 - [ ] Text and JSON reports
 - [ ] Parallel processing + polish
